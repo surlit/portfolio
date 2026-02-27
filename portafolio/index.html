@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio | Desarrollador Backend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="header">
+    <nav class="nav">
+      <a href="#inicio" class="logo">&lt;dev/&gt;</a>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#tecnologias">Tecnologías</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <p class="hero-tag">Desarrollador Backend</p>
+      <h1 class="hero-title">
+        Creo APIs, sistemas y soluciones
+        <span class="highlight">que escalan</span>
+      </h1>
+      <p class="hero-desc">
+        Especializado en Django, FastAPI, Odoo y más. Me adapto a tu stack y entrego código mantenible.
+      </p>
+      <div class="hero-cta">
+        <a href="#contacto" class="btn btn-primary">Contactar</a>
+        <a href="#tecnologias" class="btn btn-outline">Ver stack</a>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="about">
+      <div class="container">
+        <h2 class="section-title">Sobre mí</h2>
+        <div class="about-grid">
+          <div class="about-content">
+            <p class="about-lead">
+              Desarrollador backend con experiencia en ecosistemas Python y herramientas empresariales.
+            </p>
+            <p>
+              Trabajo con <strong>Django</strong> y <strong>Django REST Framework</strong> para APIs y aplicaciones web, con <strong>FastAPI</strong> cuando el rendimiento y la tipificación son clave, y con <strong>Odoo</strong> para ERP y flujos de negocio. También desarrollo instaladores y automatización con <strong>NSIS</strong>.
+            </p>
+            <p>
+              Me considero <strong>adaptable</strong>: aprendo rápido, me integro en equipos diversos y me enfoco en entregar valor con el stack que el proyecto requiera.
+            </p>
+          </div>
+          <div class="about-badge">
+            <span class="badge-text">Adaptable · Pragmático · Backend-first</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="tech">
+      <div class="container">
+        <h2 class="section-title">Tecnologías</h2>
+        <p class="section-subtitle">Stack con el que diseño, desarrollo y mantengo aplicaciones.</p>
+        <ul class="tech-list">
+          <li class="tech-item">
+            <span class="tech-icon" aria-hidden="true">🐍</span>
+            <div>
+              <strong>Django</strong>
+              <span>Apps web, admin, ORM, auth y despliegue.</span>
+            </div>
+          </li>
+          <li class="tech-item">
+            <span class="tech-icon" aria-hidden="true">🔌</span>
+            <div>
+              <strong>Django REST Framework</strong>
+              <span>APIs REST, serializers, permisos y documentación.</span>
+            </div>
+          </li>
+          <li class="tech-item">
+            <span class="tech-icon" aria-hidden="true">📦</span>
+            <div>
+              <strong>Odoo</strong>
+              <span>Módulos, ERP, flujos de negocio y personalización.</span>
+            </div>
+          </li>
+          <li class="tech-item">
+            <span class="tech-icon" aria-hidden="true">⚡</span>
+            <div>
+              <strong>FastAPI</strong>
+              <span>APIs rápidas, async, OpenAPI y validación con Pydantic.</span>
+            </div>
+          </li>
+          <li class="tech-item">
+            <span class="tech-icon" aria-hidden="true">📀</span>
+            <div>
+              <strong>NSIS</strong>
+              <span>Instaladores Windows, scripts y automatización.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact">
+      <div class="container">
+        <h2 class="section-title">Contacto</h2>
+        <p class="section-subtitle">¿Tienes un proyecto en mente? Escríbeme.</p>
+        <div class="contact-links">
+          <a href="mailto:tu@email.com" class="contact-link">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">goriat_puma@yahoo.com</span>
+          </a>
+          <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">https://github.com/surlit</span>
+          </a>
+          <a href="https://linkedin.com/in/tu-perfil" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">https://www.linkedin.com/in/luis-silva-vegas-b77057194/</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con código · Sin frameworks de front, solo HTML, CSS y JS</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
