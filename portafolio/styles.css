@@ -140,7 +140,9 @@ a { color: var(--accent); }
   font-family: var(--f-display); font-weight: 600; margin: 0 0 8px; font-size: 1.05rem;
   display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
 }
-.case h3 a { font-family: var(--f-mono); font-size: 10.5px; font-weight: 400; white-space: nowrap; }
+.case h3 a,
+.case h3 .cs-src { font-family: var(--f-mono); font-size: 10.5px; font-weight: 400; white-space: nowrap; }
+.case h3 .cs-src { color: var(--muted); }
 .case dl { margin: 0; display: grid; grid-template-columns: 5.5em 1fr; gap: 4px 10px; font-size: 12.5px; line-height: 1.4; }
 .case dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding-top: 2px; }
 .case dd { margin: 0; color: var(--muted); }
