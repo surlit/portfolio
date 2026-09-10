@@ -53,8 +53,23 @@ esa sección al cargar y la URL se actualiza mientras recorres.
 
 ## Desplegar (estático, gratis)
 
-Sirve la carpeta `portafolio/` en cualquier hosting estático. Para **GitHub
-Pages** conviene que estos archivos estén en la raíz del repositorio o en
-`/docs` (Pages no publica subcarpetas arbitrarias). Alternativas sin esa
-restricción: **Netlify**, **Vercel** o **Cloudflare Pages** apuntando el
-directorio de publicación a `portafolio/`.
+### Netlify (configurado)
+
+El `netlify.toml` de la raíz del repo ya publica esta carpeta (`publish = "portafolio"`),
+sin paso de build. Pasos:
+
+1. En [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project**.
+2. Conecta el repositorio `surlit/portafolio` (GitHub).
+3. No cambies nada: Netlify lee `netlify.toml`. **Deploy.**
+4. Cada `git push` a `main` vuelve a desplegar solo.
+
+Después, en **Site configuration → Change site name** puedes poner un nombre
+propio (`luis-silva.netlify.app`), y actualizar `og:image` en `index.html` a la
+URL absoluta (`https://<tu-sitio>.netlify.app/assets/og.png`) para que la
+vista previa al compartir funcione en todas las redes.
+
+### Otras opciones
+
+Vercel o Cloudflare Pages: mismo repo, directorio de publicación `portafolio/`.
+Para **GitHub Pages** habría que mover estos archivos a la raíz del repo o a
+`/docs` (Pages no publica subcarpetas arbitrarias).
