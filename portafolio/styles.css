@@ -88,7 +88,8 @@ img { max-width: 100%; height: auto; }
   min-width: 0;
   display: flex; flex-direction: column; justify-content: safe center;
   padding-block: 9vh calc(var(--ground) + 4vh);
-  overflow-y: auto; overscroll-behavior: contain;
+  /* modo horizontal: si una sección es más alta que el viewport, scroll interno */
+  overflow-y: auto;
 }
 
 .eyebrow {
@@ -255,6 +256,8 @@ body.vert .track {
 body.vert .stage {
   width: auto; padding-block: 0; min-height: 0;
   border-top: 1px solid var(--line); padding-top: 34px;
+  /* móvil: nada de scroll interno — la página scrollea normal con el dedo */
+  overflow: visible;
 }
 body.vert .stage:first-child { border-top: 0; }
 body.vert .minimap {

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var mqVert = matchMedia("(max-width: 760px), (pointer: coarse)");
+  var mqVert = matchMedia("(max-width: 760px), (pointer: coarse), (hover: none)");
   var SPEED = 1; // avance horizontal por unidad de scroll
 
   var scene = document.getElementById("scene");
@@ -217,7 +217,8 @@
     if (i >= 0) jumpTo(i);
   });
 
-  mqVert.addEventListener("change", measure);
+  try { mqVert.addEventListener("change", measure); }
+  catch (e) { if (mqVert.addListener) mqVert.addListener(measure); }
   window.addEventListener("load", function () { measure(); goToHash(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); goToHash(); });
   setTimeout(function () { measure(); }, 500);
