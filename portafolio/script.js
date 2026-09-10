@@ -25,11 +25,19 @@
   var stageY = [];
   var lastProg = 0, walkTimer = 0, curStage = -1;
 
+  // Tras pulsar un control con el ratón, devolvemos el foco al documento para
+  // que las flechas del teclado sigan navegando (si el foco se queda en el
+  // botón, el manejador de teclado lo ignoraría).
+  function release(el) {
+    if (el && el.blur) el.blur();
+    if (track && track.focus) { try { track.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
   /* ---- minimap ---- */
   STAGES.forEach(function (name, i) {
     var b = document.createElement("button");
     b.textContent = (i < 10 ? "0" + i : i) + " " + name;
-    b.addEventListener("click", function () { jumpTo(i); });
+    b.addEventListener("click", function () { jumpTo(i); release(b); });
     minimap.appendChild(b);
   });
   var mmBtns = Array.prototype.slice.call(minimap.children);
@@ -173,10 +181,13 @@
   scene.addEventListener("pointercancel", endDrag);
 
   // flechas / botones -> siempre encuadran una sección
-  document.getElementById("next").addEventListener("click", function () { step(1); });
-  document.getElementById("prev").addEventListener("click", function () { step(-1); });
+  var nextBtn = document.getElementById("next"), prevBtn = document.getElementById("prev");
+  nextBtn.addEventListener("click", function () { step(1); release(nextBtn); });
+  prevBtn.addEventListener("click", function () { step(-1); release(prevBtn); });
   window.addEventListener("keydown", function (e) {
-    if (e.target.closest("a, button")) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    if (t && t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
     if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); step(1); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); step(-1); }
     else if (e.key === "Home") { e.preventDefault(); jumpTo(0); }
@@ -192,16 +203,19 @@
     }, { once: true, passive: true });
   });
 
-  document.getElementById("restart").addEventListener("click", function () { jumpTo(0); });
+  var restartBtn = document.getElementById("restart");
+  restartBtn.addEventListener("click", function () { jumpTo(0); release(restartBtn); });
 
   // tema (claro / oscuro), recordado en el navegador del visitante
-  document.getElementById("theme").addEventListener("click", function () {
+  var themeBtn = document.getElementById("theme");
+  themeBtn.addEventListener("click", function () {
     var cur = document.documentElement.getAttribute("data-theme");
     var isDark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     var next = isDark ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("pf-theme", next); } catch (e) {}
     if (!vert) requestAnimationFrame(measure);
+    release(themeBtn);
   });
 
   // enlace directo a una sección (#stack, #contacto, ...)
@@ -219,6 +233,8 @@
 
   try { mqVert.addEventListener("change", measure); }
   catch (e) { if (mqVert.addListener) mqVert.addListener(measure); }
+  // foco al documento para que el teclado navegue sin tener que hacer clic antes
+  try { track.focus({ preventScroll: true }); } catch (e) {}
   window.addEventListener("load", function () { measure(); goToHash(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); goToHash(); });
   setTimeout(function () { measure(); }, 500);

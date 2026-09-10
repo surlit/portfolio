@@ -73,6 +73,7 @@ img { max-width: 100%; height: auto; }
   gap: clamp(48px, 10vw, 150px);
   will-change: transform;
 }
+.track:focus { outline: none; } /* foco programático, sin anillo visible */
 .ground {
   position: absolute; left: 0; bottom: 0; height: var(--ground); width: 100%;
   border-top: 1px solid var(--line-strong);
