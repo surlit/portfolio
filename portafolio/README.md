@@ -1,62 +1,60 @@
-# Portafolio
+# Portafolio — Luis Silva
 
-Portafolio personal como desarrollador backend (Django, Django REST Framework, Odoo, FastAPI, NSIS).
+Portafolio side-scroller: el scroll vertical del navegador mueve la escena en
+horizontal y recorres el "sistema" de izquierda a derecha (inicio → perfil →
+stack → proyectos → contacto). En móvil, sin puntero fino o con
+`prefers-reduced-motion` cae a un recorrido vertical normal.
 
-## Cómo verlo
+Sin dependencias ni build: HTML, CSS y JavaScript.
 
-Abre `index.html` en el navegador o sirve la carpeta con un servidor local:
+## Verlo en local
 
 ```bash
-# Con Python
+cd portafolio
 python -m http.server 8000
-
-# Con Node (npx)
-npx serve .
+# luego abre http://localhost:8000
 ```
 
-Luego visita `http://localhost:8000`.
+(Se necesita un servidor local por el `<link rel="stylesheet">`, el `script.js`
+y la descarga del CV; abrir el `index.html` con doble clic no carga todo.)
 
-## Qué personalizar
+## Estructura
 
-1. **Contacto** (en `index.html`): Sustituye `tu@email.com`, `github.com/tu-usuario` y `linkedin.com/in/tu-perfil` por tus datos reales.
-2. **Texto**: Ajusta las frases en "Sobre mí" y "Hero" a tu experiencia y tono.
-3. **Nombre/logo**: Cambia el `<a href="#inicio" class="logo">&lt;dev/&gt;</a>` por tu nombre o iniciales si lo prefieres.
+```
+portafolio/
+├── index.html        Marcado y <head> (meta, Open Graph, favicon)
+├── styles.css         Estilos — dirección de arte "CRT Blueprint"
+├── script.js          Recorrido horizontal, minimapa, enlaces #sección, tema
+├── favicon.svg
+├── cv/
+│   └── Luis-Silva-CV.pdf   Versión sin teléfono (la que enlaza el sitio)
+└── assets/
+    ├── og.html        Fuente de la imagen para compartir
+    └── og.png         1200×630, referenciada en las meta Open Graph
+```
 
-No hay dependencias: solo HTML, CSS y un poco de JavaScript.
+## Qué editar
 
----
+- **Secciones y textos**: en `index.html`, cada `<section class="stage">`
+  (`#s0` inicio, `#s1` perfil, `#s2` stack, `#s3` proyectos, `#s4` contacto, `#s5` fin).
+- **Stack**: la lista de `.station` en `#s2`.
+- **Casos de estudio**: los `<article class="case">` en `#s3`.
+- **Contacto**: los `<a>` dentro de `.links` en `#s4`.
+- **CV**: reemplaza `cv/Luis-Silva-CV.pdf`. Mantén una versión **sin teléfono**
+  para la web (el número queda accesible a cualquiera que descargue el PDF).
+- **Imagen para compartir**: edita `assets/og.html` y regenera `assets/og.png`
+  (1200×630).
+- Velocidad del recorrido horizontal: constante `SPEED` en `script.js`.
 
-## Cómo desplegarlo (gratis)
+## Enlaces directos
 
-El portafolio es solo archivos estáticos, así que cualquier servicio de hosting estático te sirve.
+`#inicio` `#perfil` `#stack` `#proyectos` `#contacto` `#fin` — el sitio salta a
+esa sección al cargar y la URL se actualiza mientras recorres.
 
-### Opción 1: GitHub Pages
+## Desplegar (estático, gratis)
 
-1. Crea un repositorio en GitHub (ej. `portafolio` o `tu-usuario.github.io`).
-2. Sube los archivos del proyecto (o haz `git init`, `git add .`, `git commit`, `git remote add origin ...`, `git push`).
-3. En el repo: **Settings → Pages**.
-4. En "Source" elige **Deploy from a branch**.
-5. Branch: `main` (o `master`), carpeta: **/ (root)**.
-6. Guarda. En unos minutos tendrás la web en `https://tu-usuario.github.io/nombre-repo` (o `https://tu-usuario.github.io` si el repo se llama `tu-usuario.github.io`).
-
-### Opción 2: Netlify (arrastrar y soltar)
-
-1. Entra en [netlify.com](https://www.netlify.com) y crea cuenta (o con GitHub).
-2. Arrastra la **carpeta** del proyecto (la que contiene `index.html`) a la zona de "Drag and drop" en el dashboard.
-3. Netlify te dará una URL tipo `https://algo-random.netlify.app`. Opcional: en **Domain settings** puedes cambiar el nombre.
-
-### Opción 3: Vercel
-
-1. Entra en [vercel.com](https://vercel.com) y inicia sesión (por ejemplo con GitHub).
-2. **Add New → Project** y importa el repo de GitHub donde esté el portafolio (o sube la carpeta con **Vercel CLI**: `npx vercel` en la carpeta del proyecto).
-3. No cambies ningún ajuste; dale a Deploy. Te dará una URL como `https://tu-proyecto.vercel.app`.
-
-### Opción 4: Cloudflare Pages
-
-1. Entra en [pages.cloudflare.com](https://pages.cloudflare.com).
-2. **Create a project → Direct Upload** y sube un ZIP de la carpeta del proyecto (o conecta Git igual que en Netlify/Vercel).
-3. Tu sitio quedará en `https://algo.pages.dev`.
-
----
-
-**Resumen:** Si ya usas GitHub, **GitHub Pages** es lo más directo. Si prefieres no tocar Git, **Netlify** con drag & drop es lo más rápido.
+Sirve la carpeta `portafolio/` en cualquier hosting estático. Para **GitHub
+Pages** conviene que estos archivos estén en la raíz del repositorio o en
+`/docs` (Pages no publica subcarpetas arbitrarias). Alternativas sin esa
+restricción: **Netlify**, **Vercel** o **Cloudflare Pages** apuntando el
+directorio de publicación a `portafolio/`.

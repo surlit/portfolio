@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>OG</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: #0a0e13; color: #d6e2e8; position: relative; overflow: hidden;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    padding: 84px 90px;
+    background-image:
+      linear-gradient(rgba(125,165,180,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,165,180,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .racks { position: absolute; right: 0; bottom: 0; height: 300px; width: 620px; opacity: 0.4; color: #3b4f5c; }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: 0.22em; text-transform: uppercase; color: #4fd6c2; }
+  h1 { font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 92px; line-height: 1.0; margin: 22px 0 10px; letter-spacing: -0.02em; }
+  .role { font-family: "JetBrains Mono", monospace; font-size: 26px; color: #8598a3; }
+  .lead { font-size: 27px; color: #aab8c0; max-width: 720px; margin-top: 30px; line-height: 1.45; }
+  .bar { position: absolute; left: 0; top: 0; height: 8px; width: 100%; background: #4fd6c2; }
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <svg class="racks" viewBox="0 0 620 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <rect x="40" y="90" width="90" height="210" fill="none" stroke="currentColor" stroke-width="4"/>
+    <line x1="40" y1="140" x2="130" y2="140" stroke="currentColor" stroke-width="3"/>
+    <line x1="40" y1="200" x2="130" y2="200" stroke="currentColor" stroke-width="3"/>
+    <rect x="200" y="40" width="110" height="260" fill="none" stroke="currentColor" stroke-width="4"/>
+    <line x1="200" y1="110" x2="310" y2="110" stroke="currentColor" stroke-width="3"/>
+    <line x1="200" y1="180" x2="310" y2="180" stroke="currentColor" stroke-width="3"/>
+    <rect x="380" y="120" width="80" height="180" fill="none" stroke="currentColor" stroke-width="4"/>
+    <circle cx="340" cy="60" r="6" fill="#4fd6c2"/>
+  </svg>
+  <div class="eyebrow">Sistema · portafolio</div>
+  <h1>Luis Silva</h1>
+  <div class="role">Desarrollador Odoo · Backend</div>
+  <div class="lead">Módulos de ERP a medida —contabilidad, IVA/IGTF, inventario, analítica— conectados con frontends vía API.</div>
+</body>
+</html>
