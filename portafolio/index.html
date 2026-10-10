@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luis Silva — Desarrollador Odoo y Backend</title>
+  <meta name="description" content="Portafolio de Luis Silva, desarrollador Odoo y backend: módulos de ERP a medida (contabilidad, IVA/IGTF, inventario, analítica) e integración con frontends y servicios externos vía API REST, webhooks y OAuth.">
+  <meta name="author" content="Luis Silva">
+  <meta name="theme-color" content="#0a0e13">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Luis Silva — Desarrollador Odoo y Backend">
+  <meta property="og:description" content="Módulos de ERP a medida e integración con frontends vía API. Recorre el sistema de izquierda a derecha.">
+  <meta property="og:image" content="assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Luis Silva — Desarrollador Odoo y Backend">
+  <meta name="twitter:description" content="Módulos de ERP a medida e integración con frontends vía API.">
+  <meta name="twitter:image" content="assets/og.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    // Aplica el tema guardado antes de pintar, para evitar el parpadeo.
+    try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+
+  <noscript>
+    <style>
+      /* Sin JavaScript: recorrido vertical, legible y navegable. */
+      .scene { position: static; height: auto; overflow: visible; background: var(--bg); }
+      .parallax, .ground, .char, .nav-btns, .go-hint, .hint, .hud-top, #spacer { display: none; }
+      .track {
+        flex-direction: column; width: auto; height: auto; transform: none;
+        padding: 24px 20px 80px; gap: 46px; max-width: 640px; margin-inline: auto;
+      }
+      .stage { width: auto; padding-block: 0; border-top: 1px solid var(--line); padding-top: 34px; overflow: visible; }
+      .stage:first-child { border-top: 0; }
+      .minimap { position: static; justify-content: flex-start; flex-wrap: wrap; background: none; padding: 0 20px 16px; }
+      .theme-toggle { position: absolute; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <div class="hud-top"><i id="prog"></i></div>
+  <button class="theme-toggle" id="theme" aria-label="Cambiar tema (claro / oscuro)">◐</button>
+  <div class="hint" id="hint">← → · rueda · arrastra para recorrer</div>
+
+  <div class="scene" id="scene">
+    <div class="parallax pl-far" id="plFar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12000" height="200" viewBox="0 0 12000 200" preserveAspectRatio="none" aria-hidden="true">
+        <defs><pattern id="far" width="400" height="200" patternUnits="userSpaceOnUse">
+          <rect x="30" y="70" width="46" height="130" fill="currentColor"/>
+          <rect x="110" y="110" width="34" height="90" fill="currentColor"/>
+          <rect x="180" y="40" width="52" height="160" fill="currentColor"/>
+          <rect x="270" y="95" width="40" height="105" fill="currentColor"/>
+          <rect x="330" y="60" width="44" height="140" fill="currentColor"/>
+        </pattern></defs>
+        <rect width="100%" height="100%" fill="url(#far)"/>
+      </svg>
+    </div>
+    <div class="parallax pl-mid" id="plMid">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12000" height="240" viewBox="0 0 12000 240" preserveAspectRatio="none" aria-hidden="true">
+        <defs><pattern id="mid" width="320" height="240" patternUnits="userSpaceOnUse">
+          <rect x="20" y="60" width="70" height="180" fill="none" stroke="currentColor" stroke-width="3"/>
+          <line x1="20" y1="100" x2="90" y2="100" stroke="currentColor" stroke-width="2"/>
+          <line x1="20" y1="150" x2="90" y2="150" stroke="currentColor" stroke-width="2"/>
+          <line x1="20" y1="200" x2="90" y2="200" stroke="currentColor" stroke-width="2"/>
+          <rect x="150" y="30" width="90" height="210" fill="none" stroke="currentColor" stroke-width="3"/>
+          <line x1="150" y1="80" x2="240" y2="80" stroke="currentColor" stroke-width="2"/>
+          <line x1="150" y1="140" x2="240" y2="140" stroke="currentColor" stroke-width="2"/>
+          <line x1="150" y1="190" x2="240" y2="190" stroke="currentColor" stroke-width="2"/>
+          <circle cx="265" cy="55" r="4" fill="currentColor"/>
+        </pattern></defs>
+        <rect width="100%" height="100%" fill="url(#mid)"/>
+      </svg>
+    </div>
+
+    <main class="track" id="track" tabindex="-1">
+      <div class="ground"></div>
+
+      <section class="stage" id="s0" aria-label="Inicio">
+        <p class="eyebrow">Sistema · portafolio</p>
+        <h1>Luis Silva</h1>
+        <p class="role">Desarrollador Odoo · Backend</p>
+        <p class="lead">Construyo módulos de Odoo a medida —contabilidad, IVA/IGTF, inventario, analítica— y los conecto con frontends y servicios externos mediante APIs REST, webhooks y OAuth.</p>
+        <p class="go-hint"><span class="arw">→</span> avanza para recorrer el sistema de izquierda a derecha</p>
+      </section>
+
+      <section class="stage" id="s1" aria-label="Sobre mí">
+        <p class="eyebrow">01 · Perfil</p>
+        <h2>Sobre mí</h2>
+        <p>Desarrollador centrado en el ecosistema <strong>Odoo</strong>. Desde 2022 construyo y personalizo módulos de ERP para empresas: contabilidad, IVA/IGTF, compras, ventas, inventario y contabilidad analítica, respetando las buenas prácticas del framework (herencia de modelos, vistas y controladores).</p>
+        <p class="muted">Conecto Odoo con el resto del stack —APIs REST, webhooks y OAuth hacia frontends en Next.js y servicios externos— con Django, DRF y FastAPI. Despliegue con Docker y Odoo.sh; instaladores Windows con NSIS. Antes: soporte técnico y seguridad de la información. Ingeniero en Informática (UNERG, 2023).</p>
+      </section>
+
+      <section class="stage" id="s2" aria-label="Stack">
+        <p class="eyebrow">02 · Stack</p>
+        <h2>Con qué construyo</h2>
+        <div class="stations">
+          <div class="station"><b>Odoo</b><span>Módulos a medida (v14+): contabilidad, IVA/IGTF, compras, ventas, inventario y analítica.</span></div>
+          <div class="station"><b>Django</b><span>Aplicaciones web con Python: ORM, admin, auth y despliegue.</span></div>
+          <div class="station"><b>Django REST Framework</b><span>APIs REST: serializers, permisos, autenticación y documentación.</span></div>
+          <div class="station"><b>FastAPI</b><span>Servicios async, validación con Pydantic y OpenAPI.</span></div>
+          <div class="station"><b>Python</b><span>Lógica de negocio, automatización e integraciones.</span></div>
+          <div class="station"><b>PostgreSQL</b><span>Modelo de datos, consultas y migraciones.</span></div>
+          <div class="station"><b>Docker &amp; Odoo.sh</b><span>Contenedorización multiproyecto, despliegue y backups.</span></div>
+          <div class="station"><b>Git</b><span>Control de versiones con submódulos y dependencias.</span></div>
+          <div class="station"><b>JavaScript / Next.js</b><span>Frontends que consumen el ERP vía API.</span></div>
+          <div class="station"><b>NSIS</b><span>Instaladores Windows: scripts, modo silencioso y automatización.</span></div>
+        </div>
+      </section>
+
+      <section class="stage" id="s3" aria-label="Proyectos">
+        <p class="eyebrow">03 · Proyectos</p>
+        <h2>Casos de estudio</h2>
+        <p class="muted" style="font-size:13px;margin-bottom:12px">Un proyecto de cliente (bajo contrato, sin enlace) y varios personales.</p>
+        <div class="cases">
+          <article class="case">
+            <h3>Puente fiscal para Odoo <span class="cs-src">cliente · NSIS</span></h3>
+            <dl>
+              <dt>Contexto</dt><dd>Una universidad con un estacionamiento amplio y mucho tráfico de vehículos. Se construyó en Odoo el control de entradas y salidas, pero faltaba comunicar Odoo con la máquina fiscal.</dd>
+              <dt>Decisión</dt><dd>Una API instalable en Windows que hace de puente entre la impresora fiscal y Odoo: se instala en la máquina del punto de control y expone la impresora a Odoo.</dd>
+              <dt>Aprendí</dt><dd>Diseño de APIs, instaladores en Windows (NSIS), controladores de impresoras fiscales y la comunicación entre Odoo y servicios externos.</dd>
+            </dl>
+          </article>
+          <article class="case">
+            <h3>Gestor económico <a href="https://gestor-ingresos-cx5.pages.dev/" target="_blank" rel="noopener noreferrer">abrir ↗</a></h3>
+            <dl>
+              <dt>Problema</dt><dd>Llevaba mis ingresos y cuentas personales en Excel; con mucha información se me perdían datos y sacar cuentas se volvía tedioso.</dd>
+              <dt>Decisión</dt><dd>Construí una herramienta propia para registrar ingresos y gastos, calcular balances, fijar metas y seguir tasas, en una interfaz pensada para el uso diario.</dd>
+              <dt>Aprendí</dt><dd>A diseñar un sistema que cubre varias necesidades sin complicarse, y que los problemas reales de un producto solo aparecen cuando lo usas de verdad.</dd>
+            </dl>
+          </article>
+          <article class="case">
+            <h3>Aprender trading <a href="https://binance-fu-frontend.onrender.com" target="_blank" rel="noopener noreferrer">abrir ↗</a></h3>
+            <dl>
+              <dt>Problema</dt><dd>Hay mucho desconocimiento sobre trading. Los videos y cursos existentes suelen ser largos y tediosos; aprender algo complejo así cuesta.</dd>
+              <dt>Decisión</dt><dd>Una página para aprender trading de forma sencilla y segura: en lugar de replicar el formato curso, priorizar que cada concepto se entienda rápido y sin riesgo.</dd>
+              <dt>Aprendí</dt><dd>Fundamentos de trading y, sobre todo, técnicas de plataformas educativas para descomponer un tema difícil y hacerlo asimilable.</dd>
+            </dl>
+          </article>
+          <article class="case">
+            <h3>Carrito de compra <a href="https://carrito-compra-surlitdev.netlify.app" target="_blank" rel="noopener noreferrer">abrir ↗</a></h3>
+            <dl>
+              <dt>Problema</dt><dd>Muchos negocios pequeños registran quién compra y qué se vende de forma manual y presencial.</dd>
+              <dt>Decisión</dt><dd>Un carrito que permite comprar tanto presencialmente como a distancia, para que el negocio tenga el registro sin depender del papel ni del local.</dd>
+              <dt>Aprendí</dt><dd>Manejo del DOM con JavaScript: actualizar la interfaz según el estado del carrito y mantener la vista sincronizada con los datos.</dd>
+            </dl>
+          </article>
+        </div>
+        <p class="muted" style="font-size:12.5px;margin-top:10px">También:
+          <a href="https://monopolio-surlitdev.netlify.app" target="_blank" rel="noopener noreferrer">Monopoly</a> ·
+          <a href="https://prestamos-surlitdev.netlify.app" target="_blank" rel="noopener noreferrer">Cotizador de préstamos</a>
+        </p>
+      </section>
+
+      <section class="stage" id="s4" aria-label="Contacto">
+        <p class="eyebrow">04 · Contacto</p>
+        <h2>Hablemos</h2>
+        <p class="muted">¿Tienes un proyecto en mente? Escríbeme.</p>
+        <div class="links">
+          <a href="mailto:goriat_puma@yahoo.com"><span class="k">Email</span><span class="v">goriat_puma@yahoo.com</span></a>
+          <a href="https://github.com/surlit" target="_blank" rel="noopener noreferrer"><span class="k">GitHub</span><span class="v">github.com/surlit</span></a>
+          <a href="https://www.linkedin.com/in/luis-silva-vegas-b77057194/" target="_blank" rel="noopener noreferrer"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/luis-silva-vegas</span></a>
+        </div>
+        <a class="btn-cv" href="cv/Luis-Silva-CV.pdf" download>Descargar CV (PDF)</a>
+      </section>
+
+      <section class="stage" id="s5" aria-label="Fin">
+        <p class="eyebrow">05 · Checkpoint</p>
+        <h2>Fin del recorrido</h2>
+        <p class="muted">Gracias por llegar hasta aquí. ¿Hablamos de tu proyecto?</p>
+        <button class="restart" id="restart">↺ Volver al inicio</button>
+      </section>
+    </main>
+  </div>
+
+  <div class="char" id="char" aria-hidden="true">
+    <div class="inner">
+      <div class="trail"></div>
+      <div class="body"></div>
+      <div class="eye"></div>
+      <div class="thrust"></div>
+    </div>
+  </div>
+
+  <nav class="minimap" id="minimap" aria-label="Secciones"></nav>
+  <div class="nav-btns">
+    <button id="prev" aria-label="Sección anterior">◀</button>
+    <button id="next" aria-label="Sección siguiente">▶</button>
+  </div>
+
+  <div id="spacer"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
